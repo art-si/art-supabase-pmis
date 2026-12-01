@@ -1,0 +1,1 @@
+import{Bn as e,Jn as t,pr as n}from"./icon-BLGwQcMd.js";import{t as r}from"./plan-workspace-D4lrnsh_.js";var i=t({__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`maintenance`}))}});export{i as default};

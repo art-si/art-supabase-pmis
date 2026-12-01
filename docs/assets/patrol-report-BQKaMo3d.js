@@ -1,0 +1,1 @@
+import{Bn as e,Jn as t,pr as n}from"./icon-BLGwQcMd.js";import{t as r}from"./task-workspace-DacLf4-M.js";var i=t({__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`patrol`,mode:`report`}))}});export{i as default};

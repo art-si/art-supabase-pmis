@@ -1,0 +1,1 @@
+import{Bn as e,Jn as t,pr as n}from"./icon-BLGwQcMd.js";import{t as r}from"./calendar-workspace-BnapjS8C.js";var i=t({__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`patrol`,mode:`detail`}))}});export{i as default};
