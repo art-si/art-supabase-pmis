@@ -40,10 +40,11 @@
             header-actions-placement="workspace"
             :excel-columns="excelColumns"
             :search-bar-props="{ span: 8, labelPosition: 'top', showExpand: false, isExpand: true }"
-            :table-props="{ rowKey: 'id', tableLayout: 'fixed' }"
-            :empty-config="{
-              title: `暂无${kindLabel}任务`,
-              description: `启用${kindLabel}方案并绑定设备后，系统会自动生成未来任务。`
+            :table-props="{
+              rowKey: 'id',
+              tableLayout: 'fixed',
+              emptyText: `暂无${kindLabel}任务`,
+              emptyDescription: `启用${kindLabel}方案并绑定设备后，系统会自动生成未来任务。`
             }"
             focusable
             focus-scope-selector=".pmis-task-workspace__body"

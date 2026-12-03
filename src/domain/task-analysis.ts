@@ -50,6 +50,9 @@ export function analyzePmisTasks(
       }
     })
     .sort(
-      (left, right) => right.overdue - left.overdue || left.completionRate - right.completionRate
+      (left, right) =>
+        right.overdue - left.overdue ||
+        Number(left.total === left.exempt) - Number(right.total === right.exempt) ||
+        left.completionRate - right.completionRate
     )
 }

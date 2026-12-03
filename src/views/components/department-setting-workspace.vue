@@ -30,10 +30,13 @@
             :columns-factory="columnsFactory"
             :header-actions="headerActions"
             header-actions-placement="workspace"
-            :table-props="{ rowKey: 'id', tableLayout: 'fixed' }"
-            :empty-config="{
-              title: `暂无${title}`,
-              description: '点击新增设置，为部门配置默认人员与通知升级规则。'
+            :table-props="{
+              rowKey: 'id',
+              tableLayout: 'fixed',
+              emptyText: '暂无部门设置',
+              emptyDescription: hasAuth(permissions.add)
+                ? '新增设置可为部门配置默认人员与通知升级规则。'
+                : ''
             }"
             focusable
             focus-scope-selector=".pmis-setting__body"
@@ -82,6 +85,7 @@
 
 <script setup lang="tsx">
   import MasterDataDeleteGuard from '@/components/business/master-data-delete-guard/index.vue'
+  import { useAuth } from '@/hooks/core/useAuth'
   import { useRecordDeleteGuard } from '@/hooks/core/useRecordDeleteGuard'
 
   import { compact, uniq } from 'lodash-es'
@@ -121,6 +125,7 @@
   )
 
   const props = defineProps<{ kind: PmisSettingKind }>()
+  const { hasAuth } = useAuth()
   const tableRef = ref<ArtTableQueryExpose>()
   const dialogRef = ref<{ handleOpen: (data: SettingDialogOpenData) => Promise<void> }>()
   const drawerRef = ref<ArtDrawerExpose<PmisDepartmentSetting>>()

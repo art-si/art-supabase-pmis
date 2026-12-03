@@ -35,10 +35,13 @@
             :header-actions="headerActions"
             header-actions-placement="workspace"
             :excel-columns="excelColumns"
-            :table-props="{ rowKey: 'id', tableLayout: 'fixed' }"
-            :empty-config="{
-              title: '暂无维修任务',
-              description: '点击新增维修工单，或由检查异常自动生成维修任务。'
+            :table-props="{
+              rowKey: 'id',
+              tableLayout: 'fixed',
+              emptyText: '暂无维修任务',
+              emptyDescription: hasAuth(pmisRepairTaskPermissions.add)
+                ? '可新增维修工单，也可由检查异常自动生成维修任务。'
+                : '检查异常可自动生成维修任务。'
             }"
             focusable
             focus-scope-selector=".pmis-repair__body"
@@ -69,6 +72,7 @@
 </template>
 <script setup lang="tsx">
   import MasterDataDeleteGuard from '@/components/business/master-data-delete-guard/index.vue'
+  import { useAuth } from '@/hooks/core/useAuth'
   import { useRecordDeleteGuard } from '@/hooks/core/useRecordDeleteGuard'
 
   import { createDateTimeFormatter } from '@/utils/ui/format'
@@ -101,6 +105,7 @@
   import PmisRepairTaskDialog, { type RepairDialogOpenData } from './repair-task-dialog.vue'
   import { pmisRepairTaskPermissions } from './business-permissions'
   const { deleteGuardRef, deleteRecords } = useRecordDeleteGuard('pmis_repair_task', '维修工单')
+  const { hasAuth } = useAuth()
 
   const formatTableDateTime = createDateTimeFormatter({
     format: 'YYYY-MM-DD HH:mm',

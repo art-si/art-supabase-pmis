@@ -255,13 +255,8 @@ export interface PmisTaskOverview {
   completionRate: number
 }
 
-export interface PmisAnalysisItem {
+export interface PmisAnalysisItem extends PmisTaskOverview {
   id: string
   label: string
   description?: string
-  total: number
-  completed: number
-  pending: number
-  overdue: number
-  completionRate: number
 }

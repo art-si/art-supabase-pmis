@@ -1,1 +1,0 @@
-import{Bn as e,Jn as t,pr as n}from"./icon-BLGwQcMd.js";import{t as r}from"./calendar-workspace-BnapjS8C.js";var i=t({name:`PmisInspectionSheet`,__name:`index`,setup(t){return(t,i)=>(n(),e(r,{mode:`sheet`}))}});export{i as default};

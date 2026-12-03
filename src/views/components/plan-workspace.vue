@@ -28,10 +28,13 @@
       header-actions-placement="workspace"
       :excel-columns="excelColumns"
       :search-bar-props="{ span: 8, labelWidth: 72, showExpand: false, isExpand: true }"
-      :table-props="{ rowKey: 'id', tableLayout: 'fixed' }"
-      :empty-config="{
-        title: `暂无${kindLabel}方案`,
-        description: `点击新增方案，配置适用设备、执行频次与${kindLabel}项目。`
+      :table-props="{
+        rowKey: 'id',
+        tableLayout: 'fixed',
+        emptyText: `暂无${kindLabel}方案`,
+        emptyDescription: hasAuth(permissions.add)
+          ? `点击新增${kindLabel}方案，配置适用设备、执行频次和项目。`
+          : ''
       }"
       focusable
       show-focus-mode

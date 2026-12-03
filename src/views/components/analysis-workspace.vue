@@ -3,7 +3,7 @@
     <BusinessWorkspaceHeader
       :eyebrow="`${config.eyebrow} · INSIGHT`"
       :title="`${kindLabel}分析`"
-      :description="`按产线与设备识别${kindLabel}缺失和延误聚集区，优先处理高风险机台。`"
+      :description="`按产线与${usePeopleDimension ? '责任人' : '设备'}查看${kindLabel}任务的完成和延误情况。`"
       :icon="config.icon"
       :tags="[
         { label: dateCaption, type: 'primary' },
@@ -51,7 +51,7 @@
             :error="state.error"
             :empty="!state.loading && !state.error && departments.length === 0"
             empty-title="暂无产线统计"
-            empty-description="当前筛选范围内还没有可汇总的任务。"
+            empty-description="当前统计周期没有任务，可调整日期后重新查询。"
             :min-height="380"
             @retry="load"
           >
@@ -69,11 +69,12 @@
                 >
                 <div class="pmis-analysis__progress">
                   <ElProgress
+                    v-if="item.total > item.exempt"
                     :percentage="item.completionRate"
                     :stroke-width="8"
                     :show-text="false"
                   />
-                  <small>{{ item.completionRate }}% 完成 · {{ item.overdue }} 项延误</small>
+                  <small>完成率 {{ formatCompletionRate(item) }} · {{ item.overdue }} 项延误</small>
                 </div>
                 <div class="pmis-analysis__facts">
                   <span
@@ -95,19 +96,20 @@
             :subtitle="secondarySubtitle"
             :loading="state.loading"
             :error="state.error"
-            :empty="!state.loading && !state.error && equipment.length === 0"
-            empty-title="暂无设备统计"
-            empty-description="绑定设备并生成任务后会形成设备级分析。"
+            :empty="!state.loading && !state.error && secondaryRanking.length === 0"
+            :empty-title="usePeopleDimension ? '暂无人员统计' : '暂无设备统计'"
+            empty-description="当前统计周期没有任务，可调整日期后重新查询。"
             :min-height="380"
             @retry="load"
           >
             <template #actions>
               <ElTag type="primary" effect="plain" round
-                >{{ metricsReady ? equipment.length : '—' }} 个对象</ElTag
+                >{{ metricsReady ? secondaryRanking.length : '—' }}
+                {{ usePeopleDimension ? '名责任人' : '台设备' }}</ElTag
               >
             </template>
             <div class="pmis-analysis__ranking">
-              <article v-for="(item, index) in equipment" :key="item.id">
+              <article v-for="(item, index) in secondaryRanking" :key="item.id">
                 <span class="pmis-analysis__rank">{{ String(index + 1).padStart(2, '0') }}</span>
                 <div class="pmis-analysis__identity"
                   ><strong>{{ item.label }}</strong
@@ -115,11 +117,14 @@
                 >
                 <div class="pmis-analysis__progress">
                   <ElProgress
+                    v-if="item.total > item.exempt"
                     :percentage="item.completionRate"
                     :stroke-width="8"
                     :show-text="false"
                   />
-                  <small>{{ item.completionRate }}% 完成 · 共 {{ item.total }} 项任务</small>
+                  <small
+                    >完成率 {{ formatCompletionRate(item) }} · 共 {{ item.total }} 项任务</small
+                  >
                 </div>
                 <div class="pmis-analysis__facts">
                   <span
@@ -160,9 +165,9 @@
     analyzePmisTasks,
     fetchPmisTaskSnapshot,
     summarizePmisTasks,
-    type PmisAnalysisItem,
     type PmisPlanKind,
-    type PmisTask
+    type PmisTask,
+    type PmisTaskOverview
   } from '@pmis/api'
   import { pmisKindConfig } from './business-config'
   import { pmisAnalysisPermissions } from './business-permissions'
@@ -212,7 +217,7 @@
   const overdue = computed(() => overview.value.overdue)
   const departments = computed(() => analyzePmisTasks(state.rows, 'department').slice(0, 12))
   const usePeopleDimension = computed(() => ['maintenance', 'preventive'].includes(props.kind))
-  const equipment = computed(() =>
+  const secondaryRanking = computed(() =>
     analyzePmisTasks(state.rows, usePeopleDimension.value ? 'responsible' : 'equipment').slice(
       0,
       12
@@ -224,6 +229,8 @@
   const secondarySubtitle = computed(() =>
     usePeopleDimension.value ? '定位逾期任务集中的责任人员' : '定位经常未完成检查的具体机台'
   )
+  const formatCompletionRate = (summary: PmisTaskOverview) =>
+    summary.total > summary.exempt ? `${summary.completionRate}%` : '—'
   const metrics = computed<BusinessWorkspaceMetric[]>(() => [
     {
       label: '计划任务',
@@ -234,7 +241,7 @@
     {
       label: '已完成',
       value: metricsReady.value ? overview.value.completed : '—',
-      description: metricsReady.value ? `完成率 ${overview.value.completionRate}%` : '完成率 —',
+      description: `完成率 ${formatCompletionRate(overview.value)}`,
       icon: 'ri:checkbox-circle-line',
       tone: 'success'
     },
@@ -298,24 +305,24 @@
   }
   const exportRows = computed(() =>
     departments.value
-      .map((item: PmisAnalysisItem) => ({
+      .map((item) => ({
         dimension: '部门 / 产线',
         name: item.label,
         total: item.total,
         completed: item.completed,
         pending: item.pending,
         overdue: item.overdue,
-        completionRate: `${item.completionRate}%`
+        completionRate: formatCompletionRate(item)
       }))
       .concat(
-        equipment.value.map((item) => ({
+        secondaryRanking.value.map((item) => ({
           dimension: usePeopleDimension.value ? '责任人' : '设备',
           name: item.label,
           total: item.total,
           completed: item.completed,
           pending: item.pending,
           overdue: item.overdue,
-          completionRate: `${item.completionRate}%`
+          completionRate: formatCompletionRate(item)
         }))
       )
   )
