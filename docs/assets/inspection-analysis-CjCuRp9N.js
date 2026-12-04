@@ -1,0 +1,1 @@
+import{Bn as e,Jn as t,pr as n}from"./icon-CFNkDs8-.js";import{t as r}from"./analysis-workspace-CZxqwvbr.js";var i=t({name:`PmisInspectionAnalysis`,__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`inspection`}))}});export{i as default};

@@ -1,1 +1,0 @@
-import{Bn as e,Jn as t,pr as n}from"./icon-Bt4Ojq-j.js";import{t as r}from"./plan-workspace-DB0poAVG.js";var i=t({name:`PmisInspectionPlan`,__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`inspection`}))}});export{i as default};

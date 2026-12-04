@@ -1,1 +1,0 @@
-import{Bn as e,Jn as t,pr as n}from"./icon-Bt4Ojq-j.js";import{t as r}from"./analysis-workspace-Pgz0icUd.js";var i=t({__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`maintenance`}))}});export{i as default};

@@ -1,0 +1,1 @@
+import{Bn as e,Jn as t,pr as n}from"./icon-CFNkDs8-.js";import{t as r}from"./department-setting-workspace-DaM7GUX8.js";var i=t({__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`repair`}))}});export{i as default};

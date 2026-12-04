@@ -15,7 +15,7 @@
     :empty-visual-size="68"
     :min-height="0"
     body-class="is-compact"
-    @retry="load"
+    @retry="retryCount += 1"
   >
     <template #actions>
       <ArtIconButton
@@ -71,6 +71,7 @@
 </template>
 
 <script setup lang="ts">
+  import { onWatcherCleanup, useTemplateRef } from 'vue'
   import ArtEmptyState from '@/components/core/feedback/art-empty-state/index.vue'
   import type { ElTree } from 'element-plus'
   import TreeUtils from '@/utils/tree'
@@ -82,39 +83,15 @@
   import { fetchPmisDepartmentTree, type PmisDepartmentTreeOption } from '@pmis/api'
 
   const emit = defineEmits<{ change: [ids: string[], label: string] }>()
-  const treeRef = ref<InstanceType<typeof ElTree>>()
+  const treeRef = useTemplateRef<InstanceType<typeof ElTree>>('treeRef')
   const loading = ref(false)
   const error = ref('')
   const activeId = ref('')
   const tree = shallowRef<PmisDepartmentTreeOption[]>([])
+  const retryCount = ref(0)
   const tenantScopeStore = useTenantScopeStore()
   const treeUtils = new TreeUtils({ idKey: 'id', parentKey: 'parentId', childrenKey: 'children' })
   const departmentCount = computed(() => treeUtils.treeToList(tree.value).length)
-  let loadController: AbortController | undefined
-  onScopeDispose(() => loadController?.abort())
-
-  const load = async (): Promise<void> => {
-    loadController?.abort()
-    const controller = new AbortController()
-    loadController = controller
-    loading.value = true
-    error.value = ''
-    tree.value = []
-    try {
-      const departments = await fetchPmisDepartmentTree(undefined, {
-        signal: controller.signal,
-        showErrorMessage: false
-      })
-      if (!controller.signal.aborted) tree.value = departments
-    } catch {
-      if (!controller.signal.aborted) error.value = '部门与产线加载失败，请重试。'
-    } finally {
-      if (loadController === controller) {
-        if (!controller.signal.aborted) loading.value = false
-        loadController = undefined
-      }
-    }
-  }
   const clear = (): void => {
     activeId.value = ''
     treeRef.value?.setCurrentKey(undefined)
@@ -129,13 +106,31 @@
     )
   }
   watch(
-    () => tenantScopeStore.revision,
-    () => {
-      clear()
-      void load()
-    }
+    [() => tenantScopeStore.revision, retryCount],
+    async ([revision], [previousRevision]) => {
+      if (previousRevision !== undefined && revision !== previousRevision) clear()
+
+      const controller = new AbortController()
+      const { signal } = controller
+      onWatcherCleanup(() => controller.abort())
+      loading.value = true
+      error.value = ''
+      tree.value = []
+
+      try {
+        const departments = await fetchPmisDepartmentTree(undefined, {
+          signal,
+          showErrorMessage: false
+        })
+        if (!signal.aborted) tree.value = departments
+      } catch {
+        if (!signal.aborted) error.value = '部门与产线加载失败，请重试。'
+      } finally {
+        if (!signal.aborted) loading.value = false
+      }
+    },
+    { immediate: true }
   )
-  void load()
 </script>
 
 <style scoped lang="scss">
