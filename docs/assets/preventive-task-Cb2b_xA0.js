@@ -1,1 +1,0 @@
-import{Bn as e,Jn as t,pr as n}from"./icon-CFNkDs8-.js";import{t as r}from"./task-workspace-CtukyTK2.js";var i=t({__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`preventive`,mode:`task`}))}});export{i as default};

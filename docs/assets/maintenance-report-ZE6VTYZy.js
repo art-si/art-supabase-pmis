@@ -1,0 +1,1 @@
+import{Kn as e,Rn as t,dr as n}from"./icon-CEoJ9fkJ.js";import{t as r}from"./task-workspace-DdQ6eoWm.js";var i=e({__name:`index`,setup(e){return(e,i)=>(n(),t(r,{kind:`maintenance`,mode:`report`}))}});export{i as default};

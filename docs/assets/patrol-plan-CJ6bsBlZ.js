@@ -1,0 +1,1 @@
+import{Kn as e,Rn as t,dr as n}from"./icon-CEoJ9fkJ.js";import{t as r}from"./plan-workspace-DhGHwq6_.js";var i=e({name:`PmisPatrolPlan`,__name:`index`,setup(e){return(e,i)=>(n(),t(r,{kind:`patrol`}))}});export{i as default};

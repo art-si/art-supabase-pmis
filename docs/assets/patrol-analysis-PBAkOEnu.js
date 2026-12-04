@@ -1,0 +1,1 @@
+import{Kn as e,Rn as t,dr as n}from"./icon-CEoJ9fkJ.js";import{t as r}from"./analysis-workspace-DvyKcpzI.js";var i=e({name:`PmisPatrolAnalysis`,__name:`index`,setup(e){return(e,i)=>(n(),t(r,{kind:`patrol`}))}});export{i as default};

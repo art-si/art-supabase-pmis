@@ -1,0 +1,1 @@
+import{Kn as e,Rn as t,dr as n}from"./icon-CEoJ9fkJ.js";import{t as r}from"./task-workspace-DdQ6eoWm.js";var i=e({name:`PmisPatrolTask`,__name:`index`,setup(e){return(e,i)=>(n(),t(r,{kind:`patrol`,mode:`task`}))}});export{i as default};

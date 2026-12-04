@@ -1,0 +1,1 @@
+import{Kn as e,Rn as t,dr as n}from"./icon-CEoJ9fkJ.js";import{t as r}from"./art-section-card-n95_0U0i.js";var i=e({__name:`index`,setup(e){return(e,i)=>(n(),t(r,{title:`工作台`,empty:``,"empty-title":`暂无可访问的业务菜单`,"empty-description":`你已登录。如需使用业务功能，请联系管理员开通相应权限。`}))}});export{i as default};

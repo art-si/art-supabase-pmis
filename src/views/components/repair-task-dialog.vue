@@ -27,6 +27,8 @@
   </ArtDialog>
 </template>
 <script setup lang="ts">
+  import { useTemplateRef } from 'vue'
+  import { validateArtFormForSubmit } from '@/utils/form/validate-art-form'
   import { normalizeNullableText } from '@/utils/form/normalize'
   import type { FormRules } from 'element-plus'
   import ArtDialog from '@/components/core/dialogs/art-dialog/index.vue'
@@ -71,7 +73,7 @@
   const { defaultWriteTenantId } = useTenantScopeFormPolicy()
   const { getDictMap } = storeToRefs(userStore)
   const dialogRef = ref<ArtDialogExpose<RepairDialogOpenData>>()
-  const formRef = ref<InstanceType<typeof ArtForm>>()
+  const formRef = useTemplateRef('formRef')
   const activeTab = ref('report')
   const initial = (): FormModel => ({
     id: undefined,
@@ -211,7 +213,7 @@
     _openData: RepairDialogOpenData,
     api: ArtDialogExpose<RepairDialogOpenData>
   ): Promise<boolean> => {
-    await formRef.value?.validate()
+    if (!(await validateArtFormForSubmit(formRef.value))) return false
     if (!form.value.equipmentId || !form.value.reporterId) return false
     api.setOptions({ loadingText: '正在保存维修工单…' })
     api.setLoading(true)

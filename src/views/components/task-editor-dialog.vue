@@ -26,6 +26,8 @@
   </ArtDialog>
 </template>
 <script setup lang="ts">
+  import { useTemplateRef } from 'vue'
+  import { validateArtFormForSubmit } from '@/utils/form/validate-art-form'
   import { normalizeNullableText } from '@/utils/form/normalize'
   import type { FormRules } from 'element-plus'
   import dayjs from 'dayjs'
@@ -64,7 +66,7 @@
   const emit = defineEmits<{ success: [] }>()
   const tenantScopeStore = useTenantScopeStore()
   const dialogRef = ref<ArtDialogExpose<TaskEditorOpenData>>()
-  const formRef = ref<{ validate: () => Promise<boolean>; clearValidate: () => void }>()
+  const formRef = useTemplateRef('formRef')
   const kind = ref<PmisPlanKind>('maintenance')
   const plans = shallowRef<PmisPlan[]>([])
   let planLoadController: AbortController | undefined
@@ -146,7 +148,7 @@
     }
   )
   const submit = async () => {
-    await formRef.value?.validate()
+    if (!(await validateArtFormForSubmit(formRef.value))) return false
     if (!form.value.equipmentId) return false
     await savePmisTask(
       {

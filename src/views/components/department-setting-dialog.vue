@@ -23,6 +23,8 @@
 </template>
 
 <script setup lang="ts">
+  import { useTemplateRef } from 'vue'
+  import { validateArtFormForSubmit } from '@/utils/form/validate-art-form'
   import type { FormRules } from 'element-plus'
   import { notifyFriendlyError } from '@/hooks/core/useArtFeedback'
   import { useTenantScopeStore } from '@/store/modules/tenant-scope'
@@ -69,7 +71,7 @@
   const tenantScopeStore = useTenantScopeStore()
   const { getDictMap } = storeToRefs(userStore)
   const dialogRef = ref<ArtDialogExpose<SettingDialogOpenData>>()
-  const formRef = ref<InstanceType<typeof ArtForm>>()
+  const formRef = useTemplateRef('formRef')
   const kind = ref<PmisSettingKind>('maintenance')
   const departmentOptions = shallowRef<Awaited<ReturnType<typeof fetchPmisDepartmentTree>>>([])
   let loadController: AbortController | undefined
@@ -258,7 +260,7 @@
       .filter((item) => item.role === role)
       .flatMap((item) => employeeReferenceSelection(item.employee, row.tenantId))
   const submit = async () => {
-    await formRef.value?.validate()
+    if (!(await validateArtFormForSubmit(formRef.value))) return false
     await savePmisDepartmentSetting(
       {
         tenantId: form.value.tenantId || undefined,

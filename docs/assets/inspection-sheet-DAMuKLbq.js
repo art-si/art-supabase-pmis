@@ -1,0 +1,1 @@
+import{Kn as e,Rn as t,dr as n}from"./icon-CEoJ9fkJ.js";import{t as r}from"./calendar-workspace-DRWR8ucP.js";var i=e({name:`PmisInspectionSheet`,__name:`index`,setup(e){return(e,i)=>(n(),t(r,{mode:`sheet`}))}});export{i as default};
